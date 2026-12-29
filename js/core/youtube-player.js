@@ -53,6 +53,7 @@ export class YouTubePlayer {
   #player = null;
   #creating = null;
   #request = null; // { videoId, at, play } del último pedido; null si está detenido
+  #started = false; // si arrancó el video: durante el anuncio previo, YouTube informa el tiempo del anuncio
   #volume = 1;
 
   constructor(container, onEvent) {
@@ -61,7 +62,7 @@ export class YouTubePlayer {
   }
 
   get position() {
-    return this.#player?.getCurrentTime?.() || this.#request?.at || 0;
+    return (this.#started && this.#player?.getCurrentTime?.()) || this.#request?.at || 0;
   }
 
   get duration() {
@@ -71,6 +72,7 @@ export class YouTubePlayer {
   async load(videoId, { at = 0, play = true } = {}) {
     const request = { videoId, at, play };
     this.#request = request;
+    this.#started = false;
     let created = false;
     if (!this.#player) {
       created = !this.#creating;
@@ -106,6 +108,7 @@ export class YouTubePlayer {
 
   stop() {
     this.#request = null;
+    this.#started = false;
     this.#player?.stopVideo();
   }
 
@@ -160,6 +163,7 @@ export class YouTubePlayer {
 
   #onState(YT, state) {
     const { PLAYING, PAUSED, BUFFERING, ENDED, CUED } = YT.PlayerState;
+    if (state === PLAYING) this.#started = true;
     if (state === PLAYING || state === CUED) this.#reportInfo();
     if (state === PLAYING) this.#notify('playing');
     else if (state === PAUSED) this.#notify('paused');

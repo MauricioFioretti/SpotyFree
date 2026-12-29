@@ -9,10 +9,11 @@ Qué se hizo, qué falló, cómo se resolvió y qué falta. Se actualiza con cad
 | Parte | Estado | Cómo se comprobó |
 |---|---|---|
 | Buscar y escuchar en Internet Archive y Audius | Lista | Con las fuentes reales |
-| YouTube pegando un enlace | Lista | Con el reproductor oficial, en computadora |
+| YouTube pegando un enlace | Lista | 6 videos comerciales en la dirección pública, desde una computadora: sonaron los 6, y en 4 hubo anuncios antes |
 | Descargar y escuchar sin conexión | Lista | Un FLAC real, con la red cortada |
 | Listas, Me gusta, historial y archivos propios | Lista | En navegador |
 | Interfaz en teléfono y computadora | Lista | Con Edge y con el motor de Safari, a tamaño de teléfono |
+| [Dirección pública](https://mauriciofioretti.github.io/SpotyFree/) | Lista | La prueba automática completa, y cada archivo publicado contra el del repositorio |
 | Buscar en YouTube y en Jamendo con clave | Sin confirmar | Solo con respuestas simuladas: falta probar con claves reales |
 | Android y iPhone reales | Sin confirmar | Falta probar con la pantalla bloqueada y los botones del teléfono |
 
@@ -22,6 +23,7 @@ Qué se hizo, qué falló, cómo se resolvió y qué falta. Se actualiza con cad
 2. **Diseño.** Se definió qué hace cada parte y cómo se conectan ([docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)).
 3. **Construcción.** Cinco partes en paralelo: fuentes, descargas y listas, motor de audio, interfaz e instalación.
 4. **Integración.** Se unió todo, se probó de punta a punta y se corrigió lo que falló.
+5. **Publicación.** Se subió el código a GitHub, se activó la página y se repitieron las pruebas en la dirección pública.
 
 ## Decisiones
 
@@ -71,6 +73,7 @@ Qué se hizo, qué falló, cómo se resolvió y qué falta. Se actualiza con cad
 | Con YouTube y el teléfono apaisado, los menús quedaban fuera de la pantalla | No había lugar debajo del video | El menú se abre al costado |
 | Al arrastrar un tema cerca del borde, caía un lugar más abajo | El desplazamiento automático era demasiado rápido | Ahora es gradual |
 | Los avisos tapaban opciones del menú | Quedaban siempre por encima | Se cierran al abrir un menú |
+| Durante un anuncio de YouTube, la barra avanzaba como si sonara el tema | YouTube informa el tiempo del anuncio | El tiempo corre recién cuando empieza el video |
 
 ### Instalación y uso en la computadora
 
@@ -81,6 +84,14 @@ Qué se hizo, qué falló, cómo se resolvió y qué falta. Se actualiza con cad
 | El servidor local se trababa al pedir archivos inexistentes | Escribía el aviso en pantalla antes de responder | Primero responde |
 | Una pestaña podía no enterarse de una versión nueva | No se detectaba si la página había cargado sin pasar por el modo sin conexión | Se compara con la versión instalada |
 | Si fallaba la primera instalación del modo sin conexión, no se reintentaba | El navegador descarta el intento | Se registra de nuevo al volver a la aplicación |
+
+### Publicación y pruebas
+
+| Qué pasaba | Por qué | Cómo se resolvió |
+|---|---|---|
+| El permiso para subir el código a GitHub venció tres veces | Cada código dura 15 minutos y no había nadie para aceptarlo | Se pidió uno nuevo con la persona presente |
+| Una prueba daba por bueno un video de YouTube mientras pasaba el anuncio | El reloj del anuncio avanza igual que el del video | Ahora espera a que YouTube avise que empezó el video |
+| archive.org no respondía a tiempo durante las pruebas | Todas las partes le pedían datos a la vez | Corren de a 4, y cada reintento muestra su motivo |
 
 ## Límites conocidos
 

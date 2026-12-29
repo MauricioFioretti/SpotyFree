@@ -2,7 +2,7 @@
 // Solo responde por los archivos de la lista. El audio y las fuentes de música nunca pasan por acá.
 
 // <generado> por herramientas/generar_sw.py, no editar a mano
-const VERSION = '8662cc67fa7d3812';
+const VERSION = '85df1550bab163ae';
 const ARCHIVOS = [
   ['css/app.css', 'ee97de85779926cc'],
   ['icons/apple-touch-icon.png', 'f3c68144996c2afd'],
@@ -24,7 +24,7 @@ const ARCHIVOS = [
   ['js/core/player.js', 'd968e82927e50c3d'],
   ['js/core/pwa.js', '12f7c115dc0fec2f'],
   ['js/core/settings.js', 'd3c68af49ddeb3c4'],
-  ['js/core/youtube-player.js', 'f90300102855a3e8'],
+  ['js/core/youtube-player.js', 'c78bec4ddf8b34da'],
   ['js/sources/archive.js', '909130db261584df'],
   ['js/sources/audius.js', '62ab8d449e91336f'],
   ['js/sources/index.js', 'daf1adf06914bfb6'],

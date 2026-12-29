@@ -167,14 +167,15 @@ def esperar_fuente(pagina, fuente):
     """Espera los temas de una fuente. Si la fuente no responde, toca Reintentar, como haría una persona."""
     grupo = pagina.get_by_test_id(f'group-{fuente}')
     fila, error = grupo.get_by_test_id('track-row').first, grupo.get_by_test_id('source-error')
-    for intento in range(3):
+    motivos = []
+    for _ in range(3):
         fila.or_(error).first.wait_for(timeout=20000)
         if fila.is_visible():
-            return True, f'reintentos: {intento}'
-        motivo = error.inner_text().replace('\n', ' ')
+            return True, ' | '.join([f'reintentos: {len(motivos)}', *motivos])
+        motivos.append(error.inner_text().replace('\n', ' '))
         error.get_by_role('button').click()
         pagina.wait_for_timeout(300)
-    return False, motivo
+    return False, motivos[-1]
 
 
 def sin_desborde(pagina):
@@ -327,6 +328,11 @@ def parte_youtube(p, url):
         const f = document.querySelector('#yt-stage iframe'), c = f.getBoundingClientRect();
         return [[.5, .5], [.1, .1], [.9, .9]].every(([x, y]) => document.elementFromPoint(c.left + c.width * x, c.top + c.height * y) === f);
     }"""))
+    # El reloj también avanza durante un anuncio: el video empezó cuando la aplicación deja de marcar que está cargando.
+    comprobar('El video suena', esperar(pagina, """async () => {
+        const { player } = await mod('js/core/player.js');
+        return player.playing && !player.loading && player.position > 1;
+    }""", 40))
     comprobar('YouTube no ofrece descarga', pagina.evaluate("async () => !(await mod('js/core/player.js')).player.current.downloadable"))
     comprobar('Sin errores de JavaScript', not pagina.errores, pagina.errores)
 
