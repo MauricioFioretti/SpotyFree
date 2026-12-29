@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <title>SpotyFree</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Reproductor de música libre, sin anuncios propios y con la mejor calidad de audio disponible.">
+  <meta name="theme-color" content="#15110E">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SpotyFree">
+  <meta name="format-detection" content="telephone=no">
+  <!-- Segunda barrera contra código inyectado: solo se ejecutan los scripts propios y el reproductor de YouTube. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: blob: data:; media-src 'self' https: blob:; connect-src 'self' https: blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/app.css">
+  <script src="./js/ui/guard.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+
+  <div id="app">
+    <nav id="nav" aria-label="Principal"></nav>
+    <div id="offline" class="offline" role="status" hidden></div>
+    <main id="contenido" tabindex="-1">
+      <div class="boot" id="boot">
+        <p class="boot-name">SpotyFree</p>
+        <p id="boot-text">Encendiendo…</p>
+        <button id="boot-reload" class="btn btn-primary" type="button" hidden>Recargar</button>
+      </div>
+      <noscript><p class="boot">Para usar SpotyFree activá JavaScript en el navegador.</p></noscript>
+    </main>
+    <section id="bar" aria-label="Reproductor" hidden></section>
+  </div>
+
+  <section id="now" aria-label="Sonando ahora" hidden></section>
+  <div id="layer"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- El video de YouTube vive siempre acá: si se mueve en el DOM, el iframe se recarga. Solo cambia de lugar por CSS. -->
+  <div id="yt-stage" data-testid="youtube-stage" aria-label="Reproductor de YouTube"><div id="yt-player"></div></div>
+</body>
+</html>

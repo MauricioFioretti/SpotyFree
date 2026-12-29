@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Claves y configuración local
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Editores y herramientas
+.claude/
+.idea/
+.vscode/
+*.swp
+*~
+
+# Temporales y sistema
+*.bak
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Resultados de pruebas
+playwright-report/
+test-results/

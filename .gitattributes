@@ -1,0 +1,21 @@
+# Saltos de línea LF en todos los sistemas.
+* text=auto eol=lf
+
+# Se guarda tal cual, con CRLF: con LF, la consola de Windows puede no encontrar las etiquetas de un .bat.
+*.bat -text
+
+*.gif binary
+*.ico binary
+*.jpeg binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.flac binary
+*.m4a binary
+*.mp3 binary
+*.ogg binary
+*.opus binary
+*.wav binary
+*.zip binary
