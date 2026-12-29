@@ -14,6 +14,7 @@ Qué se hizo, qué falló, cómo se resolvió y qué falta. Se actualiza con cad
 | Listas, Me gusta, historial y archivos propios | Lista | En navegador |
 | Interfaz en teléfono y computadora | Lista | Con Edge y con el motor de Safari, a tamaño de teléfono |
 | [Dirección pública](https://mauriciofioretti.github.io/SpotyFree/) | Lista | La prueba automática completa, y cada archivo publicado contra el del repositorio |
+| Aviso de versión nueva | Lista | Al publicar una corrección, Edge y el motor de Safari la ofrecieron y se actualizaron |
 | Buscar en YouTube y en Jamendo con clave | Sin confirmar | Solo con respuestas simuladas: falta probar con claves reales |
 | Android y iPhone reales | Sin confirmar | Falta probar con la pantalla bloqueada y los botones del teléfono |
 

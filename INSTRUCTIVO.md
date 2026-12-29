@@ -24,6 +24,8 @@ Dirección de la aplicación: **https://mauriciofioretti.github.io/SpotyFree/**
 
 En iPhone conviene instalarla antes de descargar música: Safari puede borrar lo guardado por un sitio que no se usa durante 7 días, y las aplicaciones agregadas a la pantalla de inicio no tienen ese límite.
 
+Cuando haya una versión nueva, la aplicación muestra un aviso: tocá **Actualizar**. Tus listas y descargas se conservan.
+
 ## 2. Usarla en otra computadora
 
 Lo único que hace falta es Python 3.8 o más nuevo.
